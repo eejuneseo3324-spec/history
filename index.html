@@ -1,0 +1,1592 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>운정고 한국사2 사료 퀴즈 (17~27차시)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .source-serif {
+      font-family: 'Noto Serif KR', serif;
+    }
+    .keyword-highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 700;
+      box-shadow: inset 0 -2px 0 #eab308;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- 상단 네비게이션 헤더 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          史
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">한국사2 사료 마스터</h1>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">운정고 17~27차시</span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">2026학년도 2학기 2차 지필평가 범위 사료 집중 훈련</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="wrongNoteHeaderBtn" onclick="startWrongNoteQuiz()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          <span>오답노트</span>
+          <span id="wrongCountBadge" class="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[11px]">0</span>
+        </button>
+        <button onclick="openAllSourcesModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          <span>전체 사료집</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-8">
+
+    <!-- 1. 시작 / 설정 대시보드 화면 -->
+    <section id="setupView" class="space-y-6 animate-fade-in">
+      <!-- 인트로 배너 -->
+      <div class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-block text-xs font-bold tracking-wider uppercase px-2.5 py-1 rounded-lg bg-white/15 text-indigo-100 mb-3">
+            사료 독해 실전 대비
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug mb-2">
+            사료 본문만 읽고<br class="sm:hidden" /> 어떤 사건·문서인지 맞혀보세요!
+          </h2>
+          <p class="text-sm sm:text-base text-indigo-100/90 leading-relaxed">
+            학습지 17~27차시에 수록된 <strong class="text-amber-300 font-bold" id="totalSourceCountText">51개</strong>의 핵심 사료에서 제목과 직접적인 힌트를 가렸습니다. 제시문 속 핵심 문장을 근거로 정확하게 판별하는 연습을 해보세요.
+          </p>
+        </div>
+        <div class="hidden md:flex absolute right-6 bottom-4 text-8xl font-serif text-white/10 select-none pointer-events-none">
+          韓國史
+        </div>
+      </div>
+
+      <!-- 학습 설정 카드 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+        <!-- Step 1: 차시/단원 선택 -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <label class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">1</span>
+              학습 범위 (차시 선택)
+            </label>
+            <span id="selectedRangeCount" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">총 51문항</span>
+          </div>
+          <div id="chapterFilters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <!-- JS에서 렌더링 -->
+          </div>
+        </div>
+
+        <!-- Step 2: 퀴즈 모드 선택 -->
+        <div>
+          <label class="text-sm font-extrabold text-slate-800 flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">2</span>
+            학습 방식 선택
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="selectMode('multiple')" id="modeBtn-multiple"
+              class="mode-card text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/60 transition flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 font-bold text-lg">
+                4지
+              </div>
+              <div>
+                <div class="font-extrabold text-slate-900 text-base">객관식 4지선다 퀴즈</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  사료 원문을 읽고 4개의 보기 중 정답 사료명을 고릅니다. 즉시 채점과 해설을 제공합니다.
+                </p>
+              </div>
+            </button>
+
+            <button type="button" onclick="selectMode('flashcard')" id="modeBtn-flashcard"
+              class="mode-card text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 font-bold text-lg">
+                암기
+              </div>
+              <div>
+                <div class="font-extrabold text-slate-900 text-base">플래시카드 / 서술형 암기</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  보기 없이 사료만 보고 정답을 떠올린 뒤 카드를 뒤집어 확인하고 암기 여부를 체크합니다.
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: 문항 수 & 옵션 -->
+        <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-600 mr-1">출제 문항 수:</span>
+            <button type="button" onclick="setQuestionLimit(10)" data-limit="10" class="limit-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">10문제</button>
+            <button type="button" onclick="setQuestionLimit(20)" data-limit="20" class="limit-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">20문제</button>
+            <button type="button" onclick="setQuestionLimit(0)" data-limit="0" class="limit-btn px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-indigo-600 bg-indigo-50 text-indigo-700">전체 출제</button>
+          </div>
+
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="shuffleToggle" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+            <span class="text-xs font-bold text-slate-700">문제 순서 랜덤 섞기</span>
+          </label>
+        </div>
+
+        <!-- 시작 버튼 -->
+        <button type="button" onclick="startQuiz()"
+          class="w-full py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+          <span>사료 퀴즈 시작하기</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. 퀴즈 진행 화면 -->
+    <section id="quizView" class="hidden space-y-5 animate-fade-in">
+      <!-- 상단 진행바 & 상태 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+          <div class="flex items-center gap-2">
+            <span id="quizChapterTag" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">17차시</span>
+            <span class="text-slate-500">문제 <strong id="currentQNum" class="text-indigo-600 text-base">1</strong> / <span id="totalQNum">10</span></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-emerald-600">정답 <strong id="scoreCorrect">0</strong></span>
+            <span class="text-rose-600">오답 <strong id="scoreWrong">0</strong></span>
+            <button onclick="confirmExitQuiz()" class="text-xs text-slate-400 hover:text-slate-700 underline ml-1">그만두기</button>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- 사료 제시문 카드 (시험지 스타일) -->
+      <div class="bg-white rounded-2xl border-2 border-slate-300 shadow-sm overflow-hidden">
+        <div class="bg-slate-100 px-4 sm:px-6 py-3 border-b border-slate-300 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs font-bold">사료 제시문</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-700">다음 자료가 발표·작성된 역사적 사건 또는 문서는?</span>
+          </div>
+
+          <!-- 핵심 키워드 하이라이트 토글 -->
+          <button type="button" id="highlightToggleBtn" onclick="toggleKeywordHighlight()"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+            <span id="highlightDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span id="highlightBtnText">핵심 키워드 힌트 OFF</span>
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-7 bg-[#fffdf9]">
+          <div id="sourceTextContainer" class="source-serif text-base sm:text-lg leading-relaxed sm:leading-8 text-slate-900 whitespace-pre-line tracking-tight">
+            <!-- 사료 본문 렌더링 -->
+          </div>
+          <div class="mt-4 pt-3 border-t border-dashed border-slate-200 flex items-center justify-between text-xs text-slate-400">
+            <span>※ 출처 및 제목은 문제 풀이를 위해 가림 처리되었습니다.</span>
+            <span id="sourceHintYear" class="hidden font-bold text-indigo-600"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- A. 객관식 4지선다 영역 -->
+      <div id="multipleChoiceArea" class="grid grid-cols-1 gap-3">
+        <!-- 4개 선택지 버튼 렌더링 -->
+      </div>
+
+      <!-- B. 플래시카드 암기 모드 영역 -->
+      <div id="flashcardArea" class="hidden space-y-3">
+        <div id="flashcardPromptBox" class="bg-white rounded-2xl border border-slate-200 p-5 text-center space-y-3">
+          <p class="text-sm text-slate-600 font-medium">
+            위 사료를 읽고 <strong>사료 명칭(사건/조약/선언)</strong>과 <strong>핵심 배경</strong>을 떠올려 보세요.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2 justify-center max-w-md mx-auto">
+            <input type="text" id="selfCheckInput" placeholder="(선택) 정답 직접 입력해보기..."
+              onkeydown="if(event.key==='Enter') revealFlashcard()"
+              class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigo-600" />
+            <button type="button" onclick="revealFlashcard()"
+              class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+              정답 및 해설 확인
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 정답 및 상세 해설 카드 (채점 후 표시) -->
+      <div id="explanationCard" class="hidden rounded-2xl border-2 p-5 sm:p-6 space-y-4 animate-fade-in">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span id="resultStatusBadge" class="inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold mb-1.5">정답입니다!</span>
+            <h3 id="answerTitleText" class="text-xl sm:text-2xl font-extrabold text-slate-900"></h3>
+            <p id="answerMetaText" class="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5"></p>
+          </div>
+          <button type="button" id="bookmarkWrongBtn" onclick="toggleCurrentWrongNote()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+            오답노트 담기
+          </button>
+        </div>
+
+        <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80 space-y-2 text-sm leading-relaxed text-slate-800">
+          <div class="font-bold text-indigo-700 text-xs uppercase tracking-wider">학습지 핵심 포인트 & 해설</div>
+          <p id="answerExplanationText"></p>
+          <div id="answerKeywordsList" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- 플래시카드 자가 채점 버튼 -->
+        <div id="flashcardSelfGradeBtns" class="hidden grid grid-cols-2 gap-3 pt-1">
+          <button type="button" onclick="gradeFlashcard(false)"
+            class="py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-sm transition">
+            헷갈림 / 틀렸음 (오답노트 저장)
+          </button>
+          <button type="button" onclick="gradeFlashcard(true)"
+            class="py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition">
+            완벽히 외웠음! (다음 문제)
+          </button>
+        </div>
+
+        <!-- 객관식 다음 문제 버튼 -->
+        <div id="nextQuestionBtnWrap" class="pt-1">
+          <button type="button" id="nextQuestionBtn" onclick="nextQuestion()"
+            class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base transition flex items-center justify-center gap-2">
+            <span id="nextBtnLabel">다음 사료 문제</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 결과 요약 화면 -->
+    <section id="resultView" class="hidden space-y-6 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-center shadow-sm space-y-4">
+        <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-700 mx-auto flex items-center justify-center text-3xl font-extrabold">
+          完
+        </div>
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">사료 퀴즈 완료!</h2>
+          <p id="resultSummarySub" class="text-sm text-slate-500 mt-1">수고하셨습니다. 틀린 사료는 오답노트에서 바로 복습할 수 있습니다.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs text-slate-500 font-bold">총 문항</div>
+            <div id="resTotal" class="text-xl font-extrabold text-slate-900 mt-0.5">0</div>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-3 border border-emerald-200">
+            <div class="text-xs text-emerald-700 font-bold">정답</div>
+            <div id="resCorrect" class="text-xl font-extrabold text-emerald-700 mt-0.5">0</div>
+          </div>
+          <div class="bg-rose-50 rounded-xl p-3 border border-rose-200">
+            <div class="text-xs text-rose-700 font-bold">오답</div>
+            <div id="resWrong" class="text-xl font-extrabold text-rose-700 mt-0.5">0</div>
+          </div>
+        </div>
+
+        <div class="pt-3 flex flex-col sm:flex-row gap-3 justify-center max-w-lg mx-auto">
+          <button type="button" id="retrySessionWrongBtn" onclick="retrySessionWrong()"
+            class="flex-1 py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-sm transition">
+            방금 틀린 문제만 다시 풀기
+          </button>
+          <button type="button" onclick="goHome()"
+            class="flex-1 py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm transition">
+            단원 선택 화면으로
+          </button>
+        </div>
+      </div>
+
+      <!-- 이번 세션 풀이 리뷰 리스트 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h3 class="font-extrabold text-base text-slate-900">풀이 결과 한눈에 보기</h3>
+        <div id="sessionReviewList" class="divide-y divide-slate-100">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 전체 사료집 모달 -->
+  <div id="allSourcesModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900">운정고 한국사2 전체 사료집 (17~27차시)</h3>
+          <p class="text-xs text-slate-500">시험 직전 빠르게 사료 원문과 핵심 포인트를 훑어보세요.</p>
+        </div>
+        <button onclick="closeAllSourcesModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+          닫기 ✕
+        </button>
+      </div>
+      <div class="p-4 border-b border-slate-100 bg-slate-50 flex flex-col sm:flex-row gap-2">
+        <input type="text" id="modalSearchInput" oninput="renderAllSourcesList()" placeholder="사료명, 키워드, 본문 내용 검색 (예: 3·1 민주 구국 선언, 지가 증권, 사사오입...)"
+          class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-indigo-600" />
+        <select id="modalChapterSelect" onchange="renderAllSourcesList()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
+          <option value="all">전체 차시</option>
+          <option value="17-19">17~19차시 (광복·냉전·모스크바 3국 외상 회의)</option>
+          <option value="20-21">20~21차시 (통일정부 노력·정부수립·반민특위·농지개혁)</option>
+          <option value="22-23">22~23차시 (6·25 전쟁·발췌/사사오입 개헌·진보당)</option>
+          <option value="24-25">24~25차시 (4·19 혁명·5·16·한일협정·유신체제)</option>
+          <option value="26-27">26~27차시 (5·18 민주화 운동·6월 민주항쟁)</option>
+        </select>
+      </div>
+      <div id="allSourcesListContainer" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <!-- JS 렌더링 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 커스텀 알림/확인 모달 (alert/confirm 대체) -->
+  <div id="toastModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4 text-center">
+      <h4 id="toastTitle" class="font-extrabold text-lg text-slate-900">알림</h4>
+      <p id="toastMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div id="toastBtns" class="flex gap-2 justify-center pt-1">
+        <button id="toastCancelBtn" class="hidden flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">취소</button>
+        <button id="toastConfirmBtn" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 2026학년도 운정고 1학년 한국사2 학습지 (17~27차시) 전체 사료 데이터베이스 (51개)
+    // =========================================================================
+    const SOURCES_DATA = [
+      // ---------------- [17차시] 냉전 체제와 동아시아 ----------------
+      {
+        id: "s17_1",
+        group: "17-19",
+        chapter: "17차시",
+        topic: "전후 처리 회담과 한국의 독립 논의",
+        title: "카이로 선언",
+        year: "1943. 11.",
+        sourceOrigin: "「카이로 선언」 (미·영·중 3국 정상)",
+        text: "3대 강국은 한국민의 노예 상태에 유념하여 적절한 시기(in due course)에 한국이 자유롭고 독립적으로 될 것을 결의한다.",
+        keywords: ["한국민의 노예 상태", "적절한 시기", "자유롭고 독립적"],
+        explanation: "제2차 세계 대전 중 미국·영국·중국의 3국 정상이 모여 최초로 한국의 독립을 국제적으로 약속한 선언입니다. 다만 '적절한 시기'라는 단서 조항이 붙었습니다."
+      },
+      {
+        id: "s17_2",
+        group: "17-19",
+        chapter: "17차시",
+        topic: "전후 처리 회담과 한국의 독립 논의",
+        title: "얄타 협정",
+        year: "1945. 2.",
+        sourceOrigin: "「얄타 협정」 (미·영·소 3국 정상)",
+        text: "국민의 모든 민주적 요소를 광범위하게 반영하고, 최단 시일 내에 국민의 뜻을 반영하는 자유선거로 정부를 수립할 것을 약속하는 임시 정부를 구성한다.",
+        keywords: ["민주적 요소", "자유선거", "임시 정부"],
+        explanation: "미·영·소 정상이 모여 소련의 대일전 참전을 합의하고, 해방된 국가에서 민주 세력에 의한 임시 정부 구성을 논의한 협정입니다."
+      },
+      {
+        id: "s17_3",
+        group: "17-19",
+        chapter: "17차시",
+        topic: "전후 처리 회담과 한국의 독립 논의",
+        title: "포츠담 선언",
+        year: "1945. 7.",
+        sourceOrigin: "「포츠담 선언」",
+        text: "카이로 선언은 이행될 것이며, 일본의 주권은 혼슈, 홋카이도, 규슈, 시코쿠 및 연합국이 결정할 여러 작은 섬에 국한된다.",
+        keywords: ["카이로 선언은 이행", "일본의 주권", "4개 섬"],
+        explanation: "일본의 무조건 항복을 촉구하면서 카이로 선언의 이행(한국의 독립)을 재확인하고 일본의 영토를 4개 본섬으로 국한한 선언입니다."
+      },
+      {
+        id: "s17_4",
+        group: "17-19",
+        chapter: "17차시",
+        topic: "냉전 체제의 성립",
+        title: "트루먼 독트린",
+        year: "1947. 3.",
+        sourceOrigin: "『동아일보』, 1947. 3. 14.",
+        text: "그리스와 튀르키예는 지중해 지역에서 공산주의 침투를 막는 방벽 역할을 하고 있다. 미국 의회가 두 나라에 4억 달러의 차관을 제공하고, 군사 고문을 파견할 수 있도록 승인하기를 바란다.",
+        keywords: ["그리스와 튀르키예", "공산주의 침투를 막는 방벽", "4억 달러"],
+        explanation: "미국 트루먼 대통령이 공산주의 확산을 봉쇄하겠다고 발표한 선언으로, 냉전 체제 본격화의 신호탄이 되었습니다."
+      },
+      {
+        id: "s17_5",
+        group: "17-19",
+        chapter: "17차시",
+        topic: "동아시아의 냉전과 열전",
+        title: "샌프란시스코 강화 조약",
+        year: "1951. 9.",
+        sourceOrigin: "샌프란시스코 강화 조약 (1951)",
+        text: "1.(b) 연합국은 일본과 그 영해에 대한 일본 국민의 완전한 주권을 인정한다.\n14.(b) 이 조약에서 별도로 정한 경우를 제외하고 연합국의 청구권을 포기한다.",
+        keywords: ["일본 국민의 완전한 주권", "연합국의 청구권을 포기"],
+        explanation: "중국 공산화와 6·25 전쟁을 배경으로 미국이 일본을 반공 기지로 삼기 위해 체결한 조약입니다. 소련은 비준을 거부했고 한국은 초대받지 못했습니다."
+      },
+
+      // ---------------- [18차시] 8·15 광복 ----------------
+      {
+        id: "s18_1",
+        group: "17-19",
+        chapter: "18차시",
+        topic: "정부 수립을 위한 노력",
+        title: "조선 건국 준비 위원회 강령",
+        year: "1945. 8.",
+        sourceOrigin: "조선 건국 준비 위원회 강령 (1945. 8.)",
+        text: "우리는 완전한 독립 국가 건설을 목표로 함.\n우리는 전 민족의 정치적·경제적·사회적 기본 요구를 실현할 수 있는 민주주의 정권 수립을 목표로 함.\n우리는 일시적 과도기에 국내 질서를 자주적으로 유지하며 대중 생활의 확보를 목표로 함.",
+        keywords: ["완전한 독립 국가", "일시적 과도기", "국내 질서를 자주적으로 유지"],
+        explanation: "8·15 광복 직후 여운형 등이 조선 건국 동맹을 중심으로 좌우를 아울러 조직한 조선 건국 준비 위원회(건준)의 강령입니다."
+      },
+      {
+        id: "s18_2",
+        group: "17-19",
+        chapter: "18차시",
+        topic: "38도선 설정과 남북 분단",
+        title: "미군의 38도선 제안 배경",
+        year: "1945. 8.",
+        sourceOrigin: "『미국의 대외 관계』 6",
+        text: "우리는 북위 38도선을 건의하였다. 물론 소련이 동의하지 않을 경우 미국은 그 선까지 진출할 능력이 없었다. 그러나 우리는 미군 관할 지역 내에 한국의 수도를 포함하는 것이 중요하다고 생각했기 때문에 해당 안을 내놓았다.",
+        keywords: ["소련이 동의하지 않을 경우", "관할 지역 내에 한국의 수도"],
+        explanation: "소련군의 한반도 단독 점령을 막고 서울(수도)을 미군 관할에 두기 위해 미국이 38도선 분할 점령을 제안한 배경을 보여주는 자료입니다."
+      },
+      {
+        id: "s18_3",
+        group: "17-19",
+        chapter: "18차시",
+        topic: "미군정의 38도선 이남 통치",
+        title: "맥아더 포고령 제1호 (미군정 직접 통치)",
+        year: "1945. 9. 9.",
+        sourceOrigin: "「태평양 미 육군 총사령관 포고령」 제1호",
+        text: "1. 북위 38도 이남의 조선 영토와 조선 인민에 대한 통치의 전 권한은 당분간 본관의 권한하에서 시행된다.\n2. 중요한 사업에 종사하는 자는 별도의 명령이 있을 때까지 종래의 정상적인 기능과 의무를 수행하고 모든 기록과 재산을 보존·보호하여야 한다.\n3. 점령군에 대한 모든 반항 행위 또는 공공 안녕을 교란하는 행위를 감행하는 자에 대해서는 용서 없이 엄벌에 처할 것이다.",
+        keywords: ["북위 38도 이남", "통치의 전 권한", "점령군에 대한 모든 반항"],
+        explanation: "미군이 38도선 이남 지역에서 군정청을 설치해 직접 통치를 선포하고, 기존 조선 총독부 행정 체제를 유지함을 밝힌 포고령입니다."
+      },
+      {
+        id: "s18_4",
+        group: "17-19",
+        chapter: "18차시",
+        topic: "소련군의 38도선 이북 통치",
+        title: "소련 극동군 제25군 사령관 포고문 제1호",
+        year: "1945. 8. 25.",
+        sourceOrigin: "「소련 극동군 제25군 사령관 포고문」 제1호",
+        text: "조선 사람들이여! 기억하라! 행복은 당신들의 손안에 있다. 당신들은 자유와 독립을 찾았다. 이제는 모든 것이 죄다 당신들에게 달렸다. 붉은 군대는 조선 인민이 자유롭게 창조적 노력에 착수할 만한 모든 조건을 지어 주었다.",
+        keywords: ["행복은 당신들의 손안에", "붉은 군대", "창조적 노력"],
+        explanation: "소련군이 38도선 이북에서 각 지역 인민 위원회에 행정권을 넘기는 간접 통치 방식을 취하며 소련에 우호적인 정부 수립을 추구했음을 보여줍니다."
+      },
+
+      // ---------------- [19차시] 모스크바 3국 외상 회의 ----------------
+      {
+        id: "s19_1",
+        group: "17-19",
+        chapter: "19차시",
+        topic: "모스크바 3국 외상 회의",
+        title: "모스크바 3국 외상 회의 결정서",
+        year: "1945. 12.",
+        sourceOrigin: "모스크바 3국 외상 회의 결정(요약)",
+        text: "1. 한국에 민주주의 임시 정부를 창설한다.\n2. 임시 정부 조직을 돕기 위해 미·소 공동 위원회를 설치한다.\n3. (공동 위원회의 제안은) 한국에 대한 5년 이내의 4개국 신탁 통치 협정 작성을 위해 미·소·영·중 정부의 공동 심의를 받는다.",
+        keywords: ["민주주의 임시 정부", "미·소 공동 위원회", "5년 이내의 4개국 신탁 통치"],
+        explanation: "미국과 소련의 주장을 절충하여 임시 정부 수립, 미·소 공동 위원회 설치, 최고 5년 이내 신탁 통치 실시를 결정한 합의문입니다."
+      },
+      {
+        id: "s19_2",
+        group: "17-19",
+        chapter: "19차시",
+        topic: "신탁 통치를 둘러싼 대립",
+        title: "신탁 통치에 대한 우익 세력의 입장 (반탁)",
+        year: "1946. 1. 1.",
+        sourceOrigin: "『중앙신문』, 1946. 1. 1.",
+        text: "카이로, 포츠담 선언과 국제 헌장으로 세계에 약속한 한국의 독립은 이번 모스크바에서 개최한 3상 회의의 신탁 관리 결의로 물거품이 되었다. 다시 우리 3천만은 영예로운 피로써 자주독립을 획득하지 아니하면 아니 될 단계에 들어섰다.",
+        keywords: ["신탁 관리 결의로 물거품", "영예로운 피로써 자주독립"],
+        explanation: "김구·이승만 등 우익 세력이 신탁 통치를 또 다른 식민 지배로 규정하며 절대 반대(반탁) 운동을 전개했음을 보여주는 사료입니다."
+      },
+      {
+        id: "s19_3",
+        group: "17-19",
+        chapter: "19차시",
+        topic: "신탁 통치를 둘러싼 대립",
+        title: "신탁 통치에 대한 좌익 세력의 입장 (총체적 지지)",
+        year: "1946. 1. 5.",
+        sourceOrigin: "『조선일보』, 1946. 1. 5.",
+        text: "그것이 카이로, 포츠담 양 회담의 구체화라는 점에 역사적 의의가 있는 것이다. 즉, '적당한 시기'가 '최고 5년'으로 되었고, '적당한 순서'가 '신탁 통치를 거치게' 된 것이다. 따라서 그것은 소위 배신행위나 기만이 아니요, 어떠한 국제법 위반도 아니다.",
+        keywords: ["카이로, 포츠담 양 회담의 구체화", "배신행위나 기만이 아니요"],
+        explanation: "좌익 세력은 처음엔 반탁을 외쳤으나, 임시 정부 수립 조항 등 회의의 전체 내용을 파악한 뒤 '총체적 지지'로 입장을 전환했습니다."
+      },
+      {
+        id: "s19_4",
+        group: "17-19",
+        chapter: "19차시",
+        topic: "제1차 미·소 공동 위원회",
+        title: "제1차 미·소 공동 위원회 개회사",
+        year: "1946. 3. 20.",
+        sourceOrigin: "『동아일보』, 1946. 3. 21.",
+        text: "세계의 2대 강국이 압박과 학정을 타파하고 얻은 승리를 잘 활용하여 원만한 노력을 하느냐, 불행하고 오랜 압박을 받은 나라를 자유 여러 나라 중의 하나의 독립 자주국으로 회복시킬 능력이 있느냐는 이 공동 위원회의 결과가 증명할 것입니다.",
+        keywords: ["세계의 2대 강국", "공동 위원회의 결과"],
+        explanation: "1946년 3월 서울 덕수궁에서 열린 제1차 미·소 공동 위원회에서 미국 대표가 발표한 개회사입니다. 협의 대상 단체 문제로 결국 결렬되었습니다."
+      },
+
+      // ---------------- [20차시] 통일 정부 수립 노력 ----------------
+      {
+        id: "s20_1",
+        group: "20-21",
+        chapter: "20차시",
+        topic: "좌우 합작 운동의 배경",
+        title: "이승만의 정읍 발언",
+        year: "1946. 6. 3.",
+        sourceOrigin: "『조선일보』, 1946. 6. 5.",
+        text: "무기 휴회된 미·소 공동 위원회가 재개될 기색도 보이지 않으며 통일 정부를 고대하나 뜻대로 되지 않는다. 우리는 남방만이라도 임시 정부 혹은 위원회 같은 것을 조직하여 38도선 이북에서 소련이 물러나도록 세계의 여론에 호소하여야 될 것이니 여러분도 결심하여야 될 것이다.",
+        keywords: ["무기 휴회", "남방만이라도 임시 정부", "세계의 여론에 호소"],
+        explanation: "제1차 미·소 공동 위원회가 무기한 휴회되자, 이승만이 남한만의 단독 정부 수립을 공식적으로 처음 주장한 발언입니다."
+      },
+      {
+        id: "s20_2",
+        group: "20-21",
+        chapter: "20차시",
+        topic: "좌우 합작 운동",
+        title: "좌우 합작 7원칙",
+        year: "1946. 10. 7.",
+        sourceOrigin: "『동아일보』, 1946. 10. 8.",
+        text: "1. 3상 회의 결정에 따라 좌우 합작으로 민주주의 임시 정부를 수립할 것\n2. 미·소 공동 위원회의 재개최를 요청하는 공동 성명을 발표할 것\n3. 몰수, 유상 매입 등으로 토지를 회수하여 농민에게 무상 분배할 것\n4. 친일 민족 반역자를 새로 구성될 입법 기구가 심리·결정하여 처벌할 것",
+        keywords: ["좌우 합작으로 민주주의 임시 정부", "몰수, 유상 매입", "농민에게 무상 분배", "입법 기구가 심리·결정"],
+        explanation: "여운형과 김규식 등 중도 세력이 주축이 된 좌우 합작 위원회가 통일 정부 수립을 위해 좌우익의 주장을 절충해 발표한 7개 원칙입니다."
+      },
+      {
+        id: "s20_3",
+        group: "20-21",
+        chapter: "20차시",
+        topic: "유엔의 남한 단독 선거 결정",
+        title: "유엔 소총회 결의 (가능 지역 총선거)",
+        year: "1948. 2.",
+        sourceOrigin: "『유엔 소총회 결의』 제583호의 A",
+        text: "한국 임시 위원단이 한국 전역의 선거 감시를 진행할 것. 그것이 불가능하다면 위원단이 접근할 수 있는 한국 내 지역의 선거 감시 진행이 필요하다고 간주함.",
+        keywords: ["선거 감시를 진행", "접근할 수 있는 한국 내 지역"],
+        explanation: "소련이 유엔 한국 임시 위원단의 북한 입국을 거부하자, 유엔 소총회가 선거 감시가 가능한 38도선 이남 지역에서만 총선거를 실시하기로 한 결의입니다."
+      },
+      {
+        id: "s20_4",
+        group: "20-21",
+        chapter: "20차시",
+        topic: "통일 정부 수립 노력",
+        title: "김구의 「삼천만 동포에게 읍고함」",
+        year: "1948. 2. 10.",
+        sourceOrigin: "『독립신문』, 1948. 2. 13.",
+        text: "나는 통일된 조국을 건설하려다가 38선을 베고 쓰러질지언정 일신에 구차한 평안함을 위하여 단독 정부를 세우는 데는 협력하지 아니하겠다.",
+        keywords: ["38선을 베고 쓰러질지언정", "단독 정부를 세우는 데는 협력하지"],
+        explanation: "유엔 소총회의 남한 단독 선거 결정에 반대하며 김구가 발표한 성명서로, 이후 김규식과 함께 남북 협상을 추진하는 계기가 되었습니다."
+      },
+      {
+        id: "s20_5",
+        group: "20-21",
+        chapter: "20차시",
+        topic: "통일 정부 수립 노력",
+        title: "남북 협상 공동 성명",
+        year: "1948. 4.",
+        sourceOrigin: "남북 협상 공동 성명 (1948. 4.)",
+        text: "1. 외국 군대는 우리 땅에서 즉시 동시에 철거하는 것이 조선 문제를 해결하는 가장 정당하고 유일한 방법이다.\n4. 남조선 단독 선거는 절대로 우리 민족의 의사를 표현하지 못할 것이다. 이 성명서에 서명한 정당·사회단체들은 남조선 단독 선거의 결과를 결코 승인하거나 지지하지 않을 것이다.",
+        keywords: ["외국 군대는 우리 땅에서 즉시 동시에 철거", "남조선 단독 선거는 절대로"],
+        explanation: "1948년 4월 김구·김규식이 38도선을 넘어 평양에서 북한 지도부와 회담한 뒤 발표한 공동 성명입니다."
+      },
+      {
+        id: "s20_6",
+        group: "20-21",
+        chapter: "20차시",
+        topic: "제주 4·3 사건",
+        title: "제주 4·3 사건 특별법",
+        year: "1999. 12.",
+        sourceOrigin: "제주 4·3 사건 진상 규명 및 희생자 명예 회복에 관한 특별법",
+        text: "<제2조>(정의) 이 사건은 1947년 3월 1일을 기점으로 1948년 4월 3일 발생한 소요 사태 및 1954년 9월 21일까지 해당 지역에서 발생한 무력 충돌과 그 진압 과정에서 주민들이 희생당한 사건을 말한다.",
+        keywords: ["1947년 3월 1일을 기점", "1948년 4월 3일", "1954년 9월 21일까지"],
+        explanation: "1947년 3·1절 발포 사건부터 1948년 4·3 무장 봉기, 1954년 한라산 통행금지 해제까지 이어진 제주 4·3 사건의 진상 규명과 명예 회복을 위해 제정된 특별법입니다."
+      },
+
+      // ---------------- [21차시] 대한민국 정부 수립 ----------------
+      {
+        id: "s21_1",
+        group: "20-21",
+        chapter: "21차시",
+        topic: "대한민국 정부 수립",
+        title: "대한민국 정부 수립 국민 축하식 기념사",
+        year: "1948. 8. 15.",
+        sourceOrigin: "이승만 대통령 기념사 (1948. 8. 15.)",
+        text: "8월 15일 오늘에 거행하는 이 식은 우리의 해방을 기념하는 동시에 우리 민국이 새로 탄생한 것을 겸하여 경축하는 것입니다. 우리 정부가 회복되어서 40여 년을 두고 바라며 꿈꾸며 희생적으로 투쟁하여 온 결실이 표현되는 것입니다.",
+        keywords: ["해방을 기념하는 동시에", "40여 년을 두고 바라며", "희생적으로 투쟁"],
+        explanation: "5·10 총선거와 제헌 헌법 제정을 거쳐 1948년 8월 15일 대한민국 정부 수립을 국내외에 선포하며 발표한 기념사입니다."
+      },
+      {
+        id: "s21_2",
+        group: "20-21",
+        chapter: "21차시",
+        topic: "제헌 국회와 제헌 헌법",
+        title: "제헌 헌법",
+        year: "1948. 7. 17.",
+        sourceOrigin: "제헌 헌법 (단기 4281년 제정)",
+        text: "서문: 유구한 역사와 전통에 빛나는 우리들 대한국민은 기미 삼일 운동으로 대한민국을 건립하여 세계에 선포한 위대한 독립 정신을 계승하여...\n제1조 대한민국은 민주 공화국이다.\n제86조 농지는 농민에게 분배하며 그 분배의 방법, 소유의 한도는 법률로써 정한다.\n제101조 이 헌법을 제정한 국회는 단기 4278년(1945년) 8월 15일 이전의 악질적인 반민족 행위를 처벌하는 특별법을 제정할 수 있다.",
+        keywords: ["기미 삼일 운동", "독립 정신을 계승", "농지는 농민에게 분배", "악질적인 반민족 행위"],
+        explanation: "5·10 총선거로 구성된 제헌 국회가 제정한 대한민국 최초의 헌법으로, 임시 정부의 법통 계승, 농지 개혁, 반민족 행위 처벌법 근거를 담았습니다."
+      },
+      {
+        id: "s21_3",
+        group: "20-21",
+        chapter: "21차시",
+        topic: "반공 체제 강화",
+        title: "국민 보도 연맹 사건 증언",
+        year: "1949~1950",
+        sourceOrigin: "진실·화해를 위한 과거사 정리 위원회 보고서",
+        text: "좌익 단체도 우익 단체도 없었어. 우리 부친은 가난해서 글도 모르고 학교도 안 했지... 그런데 어느 날 동장이 각 마을에 가입자를 몇 명씩 추천하라고 경찰서에서 지시가 왔다고 했어. 그리고 동장은 우리 마을에서는 자신과 친한 아버지와 고모부를 추천했지. 결국 전쟁이 나자 동장은 살고 우리 아버지는 죽었어.",
+        keywords: ["동장이 각 마을에 가입자를 몇 명씩 추천", "전쟁이 나자", "아버지는 죽었어"],
+        explanation: "이승만 정부가 좌익 사상 전향자를 관리한다는 명분으로 조직했으나 할당량 때문에 무고한 농민들이 다수 가입되었고, 6·25 전쟁 발발 후 집단 학살당한 사건입니다."
+      },
+      {
+        id: "s21_4",
+        group: "20-21",
+        chapter: "21차시",
+        topic: "친일파 청산 노력",
+        title: "반민족 행위 처벌법",
+        year: "1948. 9.",
+        sourceOrigin: "반민족 행위 처벌법 제4조 (1948. 9.)",
+        text: "4. 다음 각호 가운데 하나에 해당하는 자는 10년 이하의 징역에 처하거나 15년 이하로 공민권을 정지하고, 그 재산의 전부 혹은 일부를 몰수할 수 있다.\n(1) 일제에 작위를 받은 자\n(4) 밀정 행위로 독립운동을 방해한 자\n(6) 군, 경찰의 관리로서 악질적인 행위로 민족에게 해를 가한 자",
+        keywords: ["일제에 작위를 받은 자", "밀정 행위", "15년 이하로 공민권을 정지"],
+        explanation: "제헌 헌법 제101조에 따라 친일 반민족 행위자를 처벌하기 위해 제정한 특별법으로, 이에 따라 국회 직속 반민특위가 설치되었습니다."
+      },
+      {
+        id: "s21_5",
+        group: "20-21",
+        chapter: "21차시",
+        topic: "친일파 청산의 좌절",
+        title: "반민특위 활동에 대한 이승만 대통령 담화",
+        year: "1949. 2. 20.",
+        sourceOrigin: "『동아일보』, 1949. 2. 22.",
+        text: "반민법으로 경찰 측에서 얼마나 동요되었는가는 밖으로는 공산당에서 경찰과 그 가족을 기회 있는 대로 살해하는 중이요, 안에서는 국회의원들이 살 수 없게 만들고 있으니 치안을 위해서 아무리 헌신하고자 하더라도 어찌할 수 없다고 눈물을 흘리며 억울히 호소하는 중이다.",
+        keywords: ["경찰 측에서 얼마나 동요", "밖으로는 공산당", "치안을 위해서"],
+        explanation: "이승만 정부가 반공과 치안 유지를 앞세워 친일 경찰을 옹호하며 반민특위 활동을 소극적으로 대하거나 방해했던 태도를 보여주는 담화입니다."
+      },
+      {
+        id: "s21_6",
+        group: "20-21",
+        chapter: "21차시",
+        topic: "친일파 청산 이후 노력",
+        title: "일제 강점하 반민족 행위 진상 규명에 관한 특별법",
+        year: "2004",
+        sourceOrigin: "2004년 제정 특별법 제1조",
+        text: "제1조(목적) 이 법은 일본 제국주의의 국권 침탈 전후로부터 1945년 8월 14일까지 일본 제국주의를 위하여 행한 친일 행위의 진상을 규명하여 역사의 진실과 민족의 정통성을 확인하고 항구적 자유 민주 국가의 구현에 이바지함을 목적으로 한다.",
+        keywords: ["국권 침탈 전후로부터 1945년 8월 14일까지", "진상을 규명", "민족의 정통성을 확인"],
+        explanation: "광복 직후 좌절되었던 친일 청산의 과제를 이어받아 2004년 제정된 법률로, 진상 규명 위원회 조직과 친일 반민족 행위자 명단 발표로 이어졌습니다."
+      },
+      {
+        id: "s21_7",
+        group: "20-21",
+        chapter: "21차시",
+        topic: "농지 개혁",
+        title: "농지 개혁법",
+        year: "1949. 6. 21.",
+        sourceOrigin: "『농지 개혁법』 제5조, 제13조",
+        text: "제5조 정부는 다음에 의하여 농지를 취득한다. 2. 다음 농지는 적당한 보상으로 정부가 매수한다. (가) 농가 아닌 자의 농지 (나) 자경하지 않는 자의 농지 (다) 본 법 규정의 한도(3정보)를 초과하는 부분의 농지\n제13조 상환액은 당해 농지의 주생산물 생산량의 12할 5푼(125%)을 5년간 납입케 한다.",
+        keywords: ["적당한 보상으로 정부가 매수", "자경하지 않는 자의 농지", "생산량의 12할 5푼(125%)을 5년간"],
+        explanation: "경자유전의 원칙에 따라 가구당 3정보 초과 농지를 유상 매입(지가 증권 발급)하여 농민에게 유상 분배한 법률입니다."
+      },
+
+      // ---------------- [22차시] 6·25 전쟁 ----------------
+      {
+        id: "s22_1",
+        group: "22-23",
+        chapter: "22차시",
+        topic: "6·25 전쟁의 휴전",
+        title: "정전 협정문",
+        year: "1953. 7. 27.",
+        sourceOrigin: "정전 협정문 제1조, 제3조 (판문점)",
+        text: "1조 1항 한 개의 군사 분계선(휴전선)을 확정하고 쌍방이 이 선으로부터 각기 2km씩 후퇴하여 비무장 지대를 설정한다.\n3조 51항 쌍방은 송환을 원하는 전쟁 포로를 포로된 당시 그들이 속한 일방에 직접 송환한다. 나머지 전쟁 포로는 중립국 송환 위원회에 넘긴다.",
+        keywords: ["군사 분계선", "각기 2km씩 후퇴", "비무장 지대", "송환을 원하는 전쟁 포로"],
+        explanation: "1953년 7월 27일 유엔군·북한군·중국군 대표가 서명한 협정으로, 휴전선 확정, DMZ 설치, 포로 자유 송환 원칙을 담았습니다."
+      },
+      {
+        id: "s22_2",
+        group: "22-23",
+        chapter: "22차시",
+        topic: "6·25 전쟁의 영향",
+        title: "한·미 상호 방위 조약",
+        year: "1953. 10.",
+        sourceOrigin: "한·미 상호 방위 조약 제3조, 제4조",
+        text: "3. 각 당사국은 공통한 위험에 대처하기 위하여 각자의 헌법상의 수속에 따라 행동할 것을 선언한다.\n4. 상호적 합의에 의하여 미합중국의 육군, 해군과 공군을 대한민국의 영토 내와 그 부근에 배치하는 권리를 대한민국은 이를 허락하고 미합중국은 이를 수락한다.",
+        keywords: ["공통한 위험에 대처", "미합중국의 육군, 해군과 공군", "대한민국의 영토 내와 그 부근에 배치"],
+        explanation: "정전 협정 체결 직후 이승만 정부의 요구 등으로 체결된 군사 동맹 조약으로, 주한 미군의 지속적 주둔 근거가 되었습니다."
+      },
+      {
+        id: "s22_3",
+        group: "22-23",
+        chapter: "22차시",
+        topic: "6·25 전쟁의 참상",
+        title: "학도 의용군 이우근의 편지",
+        year: "1950. 8.",
+        sourceOrigin: "포항 전투 전사자 이우근의 편지",
+        text: "어머님! 나는 사람을 죽였습니다. 수류탄이라는 무서운 폭발 무기를 던져 일순간에 죽이고 말았습니다... 아무리 적이지만 그들도 사람이라고 생각하니 더욱이 같은 언어와 같은 피를 나눈 동족이라고 생각하니 가슴이 답답하고 무겁습니다. 살아서 다시 또 쓰겠습니다.",
+        keywords: ["나는 사람을 죽였습니다", "같은 언어와 같은 피를 나눈 동족"],
+        explanation: "6·25 전쟁 당시 학도 의용군으로 참전했다가 포항 전투에서 전사한 학생의 품에서 발견된 편지로, 동족상잔의 비극을 보여줍니다."
+      },
+
+      // ---------------- [23차시] 전후 남북한의 정치와 경제 ----------------
+      {
+        id: "s23_1",
+        group: "22-23",
+        chapter: "23차시",
+        topic: "이승만 정부의 장기 집권 시도",
+        title: "발췌 개헌안 (제1차 개헌)",
+        year: "1952. 7.",
+        sourceOrigin: "제1차 개헌안 제53조 (부산 정치 파동)",
+        text: "제53조 대통령과 부통령은 국민의 보통, 평등, 직접, 비밀 투표에 의하여 각각 선거한다.",
+        keywords: ["대통령과 부통령", "국민의 보통, 평등, 직접, 비밀 투표"],
+        explanation: "제2대 총선 이후 국회 간선제로는 재선이 어려워진 이승만 정부가 부산에 계엄령을 선포하고 야당 의원을 연행하는 공포 분위기 속에 통과시킨 대통령 직선제 개헌안입니다."
+      },
+      {
+        id: "s23_2",
+        group: "22-23",
+        chapter: "23차시",
+        topic: "이승만 정부의 장기 집권 시도",
+        title: "사사오입 개헌안 (제2차 개헌)",
+        year: "1954. 11.",
+        sourceOrigin: "제2차 개헌안 제55조 및 부칙",
+        text: "제55조 대통령과 부통령의 임기는 4년으로 한다. 단, 재선에 의하여 1차 중임할 수 있다.\n부칙: 이 헌법 공포 당시의 대통령에 대하여는 제55조 제1항 단서의 조항을 적용하지 아니한다.",
+        keywords: ["공포 당시의 대통령에 대하여는", "중임 제한 조항을 적용하지 아니한다"],
+        explanation: "이승만 대통령의 종신 집권을 위해 초대 대통령에 한해 중임 제한을 철폐한 개헌안으로, 1표 부족 부결을 반올림(사사오입) 논리로 뒤집어 통과시켰습니다."
+      },
+      {
+        id: "s23_3",
+        group: "22-23",
+        chapter: "23차시",
+        topic: "이승만 정부의 반공 독재 강화",
+        title: "개정 국가 보안법 (신국가보안법)",
+        year: "1958. 12. 개정 / 1959 시행",
+        sourceOrigin: "국가 보안법 제22조 (1959년 시행)",
+        text: "제22조 (명예 훼손) ① 제6조 내지 제8조에 규정된 결사, 집단 또는 단체를 위하여 또는 그 지령을 받고 집회하거나 문서, 녹음반, 도화 기타 표현물을 반포하여 공연히 헌법상의 기관에 대한 명예를 훼손한 자는 10년 이하의 징역에 처한다.\n② 전항에서 헌법상 기관이라 함은 대통령, 국회 의장, 대법원장을 말한다.",
+        keywords: ["헌법상의 기관에 대한 명예를 훼손", "대통령, 국회 의장, 대법원장"],
+        explanation: "1958년 말 이승만 정부와 자유당이 정권 비판을 탄압하기 위해 처벌 범위를 대폭 넓혀 날치기 통과시킨 개정 국가 보안법 조항입니다."
+      },
+      {
+        id: "s23_4",
+        group: "22-23",
+        chapter: "23차시",
+        topic: "진보당 사건",
+        title: "조봉암 사건 진실화해위 결정 및 재심 판결문",
+        year: "2007 / 2011",
+        sourceOrigin: "대법원 재심 판결문 (2011. 1. 20.)",
+        text: "피고인은 제헌 국회의 국회의원, 제2대 국회의원과 국회 부의장 등을 역임하였으며, 1952년과 1956년 제2, 3대 대통령 선거에 출마하기도 하였다. 그런데 그 후 진보당 창당과 관련한 이 사건 재심 대상 판결로 사형이 집행되기에 이르렀는바, 공소 사실 대부분이 무죄로 밝혀졌으므로...",
+        keywords: ["제2, 3대 대통령 선거에 출마", "진보당 창당", "사형이 집행", "무죄로 밝혀졌으므로"],
+        explanation: "1956년 대선에서 평화 통일을 내세우며 급부상한 조봉암을 이승만 정권이 간첩 혐의로 처형한 진보당 사건이 2011년 대법원 재심에서 무죄 판결을 받은 자료입니다."
+      },
+
+      // ---------------- [24차시] 4·19 혁명 ----------------
+      {
+        id: "s24_1",
+        group: "24-25",
+        chapter: "24차시",
+        topic: "3·15 부정 선거에 대한 저항",
+        title: "2·28 민주 운동 보도 기사",
+        year: "1960. 2. 28.",
+        sourceOrigin: "『조선일보』, 1960. 2. 29.",
+        text: "약 1천 명 이상의 고등학생들이 28일 학교 당국이 야당인 민주당의 정치 집회에 참가하지 못하도록 막기 위해서 공일날(공휴일)에도 학교에 등교하라고 지시했다고 비난하면서 시위 운동을 전개하였다.",
+        keywords: ["야당인 민주당의 정치 집회", "공일날(공휴일)에도 학교에 등교"],
+        explanation: "3·15 부정 선거 직전 대구 지역 고등학생들이 일요일 등교 지시에 항의하며 일으킨 2·28 민주 운동을 보도한 신문 기사입니다."
+      },
+      {
+        id: "s24_2",
+        group: "24-25",
+        chapter: "24차시",
+        topic: "3·15 부정 선거와 정부의 탄압",
+        title: "마산 시위에 대한 이승만 정부의 태도 비판 사설",
+        year: "1960. 4. 16.",
+        sourceOrigin: "『조선일보』, 1960. 4. 16.",
+        text: "우리 정부는 마산 사건을 공산당과 결부시켜 선전하기 바쁜 듯한 경향을 보이고 있다... 부정 선거에 항의를 하거나 국민 주권의 탈환을 위한 국민운동이 일어나면 곧 공산당으로 몰겠다는 정부의 위협으로 느껴지기 쉽기 때문이다.",
+        keywords: ["마산 사건을 공산당과 결부", "국민 주권의 탈환", "공산당으로 몰겠다는 정부의 위협"],
+        explanation: "김주열 학생 시신 발견 이후 마산에서 시위가 격화되자 이승만 정부가 이를 공산당의 조종으로 몰아가며 탄압하려 한 태도를 비판한 기사입니다."
+      },
+      {
+        id: "s24_3",
+        group: "24-25",
+        chapter: "24차시",
+        topic: "4·19 혁명의 전개",
+        title: "수송 초등학교 학생들의 시위 글",
+        year: "1960. 4.",
+        sourceOrigin: "수송초등학교 강명희 학생의 글 (4·19 혁명)",
+        text: "나는 알아요. 우리는 알아요. 엄마 아빠가 아무 말 안 해도 오빠와 언니들이 왜 피를 흘렸는지를. (펼침막: 군인 아저씨들, 우리 부모 형제들에게 총부리를 대지 말라)",
+        keywords: ["오빠와 언니들이 왜 피를 흘렸는지를", "우리 부모 형제들에게 총부리를 대지 말라"],
+        explanation: "1960년 4월 19일 경찰의 무차별 발포로 같은 학교 학생이 희생되자 어린 초등학생들까지 거리로 나와 시위에 참여한 모습을 보여줍니다."
+      },
+      {
+        id: "s24_4",
+        group: "24-25",
+        chapter: "24차시",
+        topic: "4·19 혁명의 결정적 계기",
+        title: "대학교수단 시국 선언문",
+        year: "1960. 4. 25.",
+        sourceOrigin: "「대학교수단 선언문」 (1960. 4. 25.)",
+        text: "1. 마산, 서울 기타 각지의 데모는, 주권을 빼앗긴 국민의 울분을 대신하여 궐기한 학생들의 순수한 정의감의 발로이며 불의에 항거하는 민족정기의 표현이다.\n2. 이 데모를 공산당의 조종이나 야당의 사주로 보는 것은 고의적인 왜곡이며 학생들의 정의감의 모독이다.\n5. 3·15는 부정 선거다. 공명선거에 의하여 정·부통령 선거를 실시하라.",
+        keywords: ["학생들의 순수한 정의감의 발로", "공명선거에 의하여 정·부통령 선거", "학생의 피에 보답하라"],
+        explanation: "1960년 4월 25일 전국 27개 대학 258명의 교수들이 '학생의 피에 보답하라'는 펼침막을 들고 거리 행진을 벌이며 발표한 선언문으로, 이튿날 이승만 하야로 이어졌습니다."
+      },
+
+      // ---------------- [25차시] 5·16 군사 정변과 10월 유신 ----------------
+      {
+        id: "s25_1",
+        group: "24-25",
+        chapter: "25차시",
+        topic: "5·16 군사 정변",
+        title: "5·16 군사 정변 혁명 공약",
+        year: "1961. 5. 16.",
+        sourceOrigin: "『중앙방송』, 1961. 5. 16.",
+        text: "첫째, 반공을 국시의 제일의(第一義)로 삼고, 지금까지 형식적이고 구호에만 그친 반공 태세를 재정비 강화할 것입니다.\n넷째, 절망과 기아선상에서 허덕이는 민생고를 시급히 해결하고, 국가 자주 경제 재건에 총력을 경주할 것입니다.\n여섯째, 이와 같은 우리의 과업이 성취되면, 참신하고도 양심적인 정치인들에게 언제든지 정권을 이양하고 우리들 본연의 임무에 복귀할 준비를 갖추겠습니다.",
+        keywords: ["반공을 국시의 제일의", "민생고를 시급히 해결", "본연의 임무에 복귀"],
+        explanation: "1961년 5월 16일 박정희를 중심으로 한 일부 군부 세력이 정변을 일으켜 권력을 장악하면서 발표한 혁명 공약입니다."
+      },
+      {
+        id: "s25_2",
+        group: "24-25",
+        chapter: "25차시",
+        topic: "한·일 협정 체결",
+        title: "한·일 기본 관계에 관한 조약",
+        year: "1965. 6.",
+        sourceOrigin: "대한민국과 일본국 간의 기본 관계에 관한 조약 제2조",
+        text: "제2조 1910년 8월 22일 및 그 이전에 대한 제국과 대일본 제국 간에 체결된 모든 조약 및 협정이 이미 무효임을 확인한다.",
+        keywords: ["1910년 8월 22일 및 그 이전", "모든 조약 및 협정이 이미 무효"],
+        explanation: "1965년 한·일 협정의 기본 조약으로, '이미 무효'라는 모호한 표현 때문에 한국(원천 무효)과 일본(1945년 패전 후 무효)이 서로 다르게 해석하는 갈등의 원인이 되었습니다."
+      },
+      {
+        id: "s25_3",
+        group: "24-25",
+        chapter: "25차시",
+        topic: "한·일 협정의 쟁점",
+        title: "한·일 재산 및 청구권 협정",
+        year: "1965. 6.",
+        sourceOrigin: "재산 및 청구권에 관한 문제의 해결과 경제 협력에 관한 협정 제2조",
+        text: "제2조 1. 양 체약국은 양 체약국 및 그 국민(법인을 포함함.)의 재산, 권리 및 이익과 양 체약국 및 그 국민 간의 청구권에 관한 문제가 1951년 9월 8일에 샌프란시스코 시에서 서명된 일본국과의 평화 조약 제4조 (a)에 규정된 것을 포함하여 완전히 그리고 최종적으로 해결된 것이 된다는 것을 확인한다.",
+        keywords: ["청구권에 관한 문제가", "완전히 그리고 최종적으로 해결"],
+        explanation: "일본이 이 조항을 근거로 일본군 '위안부' 및 강제 동원 피해자 개인의 배상 청구권까지 모두 소멸되었다고 주장하는 한·일 청구권 협정 문구입니다."
+      },
+      {
+        id: "s25_4",
+        group: "24-25",
+        chapter: "25차시",
+        topic: "베트남 전쟁 파병",
+        title: "브라운 각서",
+        year: "1966. 3.",
+        sourceOrigin: "브라운 각서 (1966)",
+        text: "대한민국 국군의 현대화 계획을 위해 상당량의 장비를 제공하며 파병에 따른 경비를 부담한다.\n베트남 전쟁 보급 물자와 용역, 장비를 대한민국에서 구매하며 각종 사업에 한국을 참여시킨다.\n한국의 경제 발전을 지원하기 위해 차관을 제공한다.",
+        keywords: ["국군의 현대화 계획", "파병에 따른 경비를 부담", "보급 물자와 용역"],
+        explanation: "한국의 베트남 전쟁 추가 파병 대가로 미국이 국군 현대화와 경제 개발 차관 및 전쟁 특수 참여를 약속한 각서입니다."
+      },
+      {
+        id: "s25_5",
+        group: "24-25",
+        chapter: "25차시",
+        topic: "10월 유신과 유신 체제",
+        title: "유신 헌법 (제4공화국 헌법)",
+        year: "1972. 12.",
+        sourceOrigin: "제4공화국 헌법 (유신 헌법) 제53조",
+        text: "제53조 ① 대통령은 신속한 조치를 할 필요가 있다고 판단할 때에는 필요한 긴급 조치를 할 수 있다.\n⑥ 국회는 재적 의원 과반수의 찬성으로 긴급 조치의 해제를 대통령에게 건의할 수 있으며, 대통령은 특별한 사유가 없는 한 이에 응하여야 한다.",
+        keywords: ["신속한 조치를 할 필요", "필요한 긴급 조치를 할 수 있다"],
+        explanation: "1972년 10월 유신으로 제정된 헌법으로, 대통령에게 국회의원 1/3 추천권, 국회 해산권과 함께 국민의 기본권을 제한할 수 있는 초헌법적 '긴급 조치권'을 부여했습니다."
+      },
+      {
+        id: "s25_6",
+        group: "24-25",
+        chapter: "25차시",
+        topic: "유신 체제 시기 탄압",
+        title: "대통령 긴급 조치 제1호",
+        year: "1974. 1. 8.",
+        sourceOrigin: "대통령 긴급 조치 제1호 (1974)",
+        text: "1. 대한민국 헌법을 부정, 반대, 왜곡 또는 비방하는 일체의 행위를 금한다.\n3. 유언비어를 날조, 유포하는 일체의 행위를 금한다.\n5. 이 조치에 위반한 자와 이 조치를 비방한 자는 법관의 영장 없이 체포, 구속, 압수, 수색하며 15년 이하의 징역에 처한다.",
+        keywords: ["헌법을 부정, 반대, 왜곡", "법관의 영장 없이 체포", "15년 이하의 징역"],
+        explanation: "개헌 청원 100만인 서명 운동 등 유신 반대 움직임이 확산되자 박정희 정부가 유신 헌법에 대한 일체의 비판과 개헌 논의를 금지하며 선포한 명령입니다."
+      },
+      {
+        id: "s25_7",
+        group: "24-25",
+        chapter: "25차시",
+        topic: "유신 반대 민주화 운동",
+        title: "3·1 민주 구국 선언",
+        year: "1976. 3. 1.",
+        sourceOrigin: "함석헌 외, 「민주 구국 선언」 (명동 성당)",
+        text: "6·25 동란의 피해를 딛고 일어섰고, 4·19 학생 의거로 이승만 독재를 무너뜨려 '자유민주주의'에 대한 신념을 가슴 가슴에 희생시켰다. 그러나 그것도 잠깐, 이 민족은 또다시 독재 정권의 쇠사슬에 매이게 되었다. 삼권 분립은 허울만 남고 말았다... 우리는 국민의 자유를 억압하는 긴급 조치를 곧 철폐하고 투옥된 민주 인사들과 학생들을 석방하라고 요구한다.",
+        keywords: ["삼권 분립은 허울만 남고 말았다", "긴급 조치를 곧 철폐", "민주 인사들과 학생들을 석방"],
+        explanation: "1976년 3월 1일 함석헌, 김대중 등 재야·종교계·야당 인사들이 서울 명동 성당에서 유신 체제 비판과 긴급 조치 철폐, 정권 퇴진을 요구하며 발표한 선언입니다."
+      },
+      {
+        id: "s25_8",
+        group: "24-25",
+        chapter: "25차시",
+        topic: "유신 체제의 붕괴",
+        title: "부·마 민주 항쟁 선언문",
+        year: "1979. 10.",
+        sourceOrigin: "부마 민주 항쟁 당시 선언문 (1979. 10.)",
+        text: "1. 유신 헌법 철폐\n2. 안정 성장 정책과 공평한 소득 분배\n3. 학원 사찰 중지\n4. 학도 호국단 폐지\n5. 언론·집회·결사의 완전한 자유와 보장\n6. YH 사건에서와 같은 반윤리적 기업주 엄단",
+        keywords: ["유신 헌법 철폐", "학도 호국단 폐지", "YH 사건에서와 같은 반윤리적 기업주"],
+        explanation: "YH 무역 사건과 김영삼 신민당 총재 제명을 계기로 1979년 10월 부산과 마산에서 일어난 대규모 시민·학생 항쟁의 선언문으로, 유신 체제 붕괴의 도화선이 되었습니다."
+      },
+
+      // ---------------- [26차시] 5·18 민주화 운동 ----------------
+      {
+        id: "s26_1",
+        group: "26-27",
+        chapter: "26차시",
+        topic: "신군부의 등장과 서울의 봄",
+        title: "'서울의 봄' 당시의 주요 구호",
+        year: "1980. 5.",
+        sourceOrigin: "'서울의 봄' 투쟁 구호 (1980)",
+        text: "비상계엄 해제하라! 유신 잔당 물러나라! 정치 민주 회복! 군인 물러가라!",
+        keywords: ["비상계엄 해제하라", "유신 잔당 물러나라", "군인 물러가라"],
+        explanation: "10·26 사태 이후 12·12 군사 반란으로 권력을 장악한 전두환 신군부에 맞서 1980년 봄 학생과 시민들이 전국에서 외친 구호입니다."
+      },
+      {
+        id: "s26_2",
+        group: "26-27",
+        chapter: "26차시",
+        topic: "5·18 민주화 운동의 전개",
+        title: "「우리는 왜 총을 들 수밖에 없었는가?」 (시민군 격문)",
+        year: "1980. 5.",
+        sourceOrigin: "5·18 민주화 운동 당시 광주 시민군 호소문",
+        text: "우리는 왜 총을 들 수밖에 없었는가? 그 대답은 너무 간단합니다. 너무나 무자비한 만행을 더 이상 보고 있을 수만 없어서 너도나도 총을 들고 나섰던 것입니다... 계엄 당국은 발포 명령을 내려 무차별 발포를 시작했다는 것입니다. 이 고장을 지키고자 이 자리에 모이신 민주 시민 여러분!",
+        keywords: ["무자비한 만행", "계엄 당국은 발포 명령", "이 고장을 지키고자"],
+        explanation: "1980년 5월 21일 계엄군의 집단 발포에 맞서 광주 시민들이 스스로를 지키기 위해 시민군을 조직하고 전남도청 앞에 모여 외친 호소문입니다."
+      },
+      {
+        id: "s26_3",
+        group: "26-27",
+        chapter: "26차시",
+        topic: "5·18 민주화 운동의 기억",
+        title: "한강, 소설 『소년이 온다』",
+        year: "2014 발표 (1980년 5월 배경)",
+        sourceOrigin: "한강, 『소년이 온다』",
+        text: "나중에 알았습니다. 그날 군인들이 지급받은 탄환이 모두 팔십만 발이었다는 것을. 그때 그 도시의 인구가 사십만이었습니다. 그 도시의 모든 사람들의 몸에 두 발씩 죽음을 박아 넣을 수 있는 탄환이 지급되었던 겁니다... 그 새벽 캄캄한 도청 계단을 따라 글자 그대로 콸콸 소리를 내며 흐르던 피가 떠오를 때마다 생각합니다.",
+        keywords: ["탄환이 모두 팔십만 발", "도시의 인구가 사십만", "캄캄한 도청 계단"],
+        explanation: "1980년 5·18 민주화 운동 당시 전남도청에 남았던 15살 소년과 희생자들의 고통을 다룬 한강 작가의 소설 속 대목입니다."
+      },
+
+      // ---------------- [27차시] 6월 민주항쟁 ----------------
+      {
+        id: "s27_1",
+        group: "26-27",
+        chapter: "27차시",
+        topic: "전두환 정부의 언론 통제",
+        title: "보도 지침",
+        year: "1980~1986",
+        sourceOrigin: "전두환 정부의 언론사 하달 문건 (1986년 폭로)",
+        text: "(33) 건국대 총장 퇴진 不可\n- 동교동 기자회견 내용 중 대통령 신임 및 발언에 대한 각성 촉구 부분은 보도하지 말 것\n- 관계 장관이 1일(일) ~개월간 연탄 공급키로 했다는 내용으로 기사화할 것",
+        keywords: ["보도하지 말 것", "기사화할 것", "총장 퇴진 不可"],
+        explanation: "전두환 정부가 언론사에 매일 기사 작성 방향, 크기, 보도 가부 등을 지시하며 언론을 직접 통제했던 문건으로, 1986년 잡지 『말』을 통해 실체가 폭로되었습니다."
+      },
+      {
+        id: "s27_2",
+        group: "26-27",
+        chapter: "27차시",
+        topic: "6월 민주항쟁의 배경",
+        title: "4·13 호헌 조치 담화문",
+        year: "1987. 4. 13.",
+        sourceOrigin: "전두환 대통령 특별 담화 (1987. 4. 13.)",
+        text: "본인은 얼마 남지 않은 촉박한 임기와 현재의 국가적 상황을 종합적으로 판단하여 임기 중 개헌이 불가능하다고 판단하고 현행 헌법에 따라 후임자에게 정부를 이양할 것을 천명하는 바입니다. 이와 함께 본인은 평화적인 정부 이양과 서울 올림픽이라는 양대 국가 대사를 성공적으로 치르기 위해 소모적인 개헌 논의를 지양할 것을 선언합니다.",
+        keywords: ["임기 중 개헌이 불가능", "현행 헌법에 따라 후임자에게", "서울 올림픽", "개헌 논의를 지양"],
+        explanation: "1987년 4월 13일 전두환 대통령이 직선제 개헌 요구를 거부하고 기존 간선제 헌법대로 차기 대통령을 선출하겠다고 발표한 선언으로, 국민적 저항을 촉발했습니다."
+      },
+      {
+        id: "s27_3",
+        group: "26-27",
+        chapter: "27차시",
+        topic: "6월 민주항쟁의 전개",
+        title: "6·10 국민대회 선언문",
+        year: "1987. 6. 10.",
+        sourceOrigin: "민주 헌법 쟁취 국민운동 본부 선언문 (1987. 6. 10.)",
+        text: "오늘 우리는 40년 독재 정치를 청산하고 희망찬 민주 국가를 건설하기 위한 거보를 전 국민과 함께 내딛는다. 국가의 미래요 소망인 꽃다운 젊은이를 야만적인 고문으로 죽여 놓고 그것도 모자라 뻔뻔스럽게 국민을 속이려 했던 현 정권에게 국민의 분노가 무엇인지를 분명히 보여 주고, 국민적 여망인 개헌을 일방적으로 파기한 4·13 폭거를 철회시키기 위한 민주 장정을 시작한다.",
+        keywords: ["꽃다운 젊은이를 야만적인 고문으로 죽여 놓고", "4·13 폭거를 철회"],
+        explanation: "박종철 고문치사 사건 은폐 조작 규탄과 4·13 호헌 조치 철폐를 내걸고 1987년 6월 10일 전국에서 개최된 국민대회 선언문입니다."
+      },
+      {
+        id: "s27_4",
+        group: "26-27",
+        chapter: "27차시",
+        topic: "6월 민주항쟁의 결집",
+        title: "민주 헌법 쟁취 국민운동 본부 발기문",
+        year: "1987. 5. 27.",
+        sourceOrigin: "「민주 헌법 쟁취 국민운동 본부 발기문」 (1987)",
+        text: "이제 우리는 지금까지 고립 분산적으로 표시되어 오던 호헌 반대 민주화 운동을 하나의 큰 물길로 결집시키고 대통령 중심 직선제를 비롯하여, 진정 국민이 이 땅의 주인이 되는 민주 사회를 건설하고 민족 통일을 성취하는 길로 나아가고자 한다.",
+        keywords: ["호헌 반대 민주화 운동을 하나의 큰 물길로", "대통령 중심 직선제"],
+        explanation: "4·13 호헌 조치와 박종철 고문치사 사건 은폐 폭로 이후 야당과 재야 시민 세력이 총결집하여 결성한 단체의 발기문입니다."
+      },
+      {
+        id: "s27_5",
+        group: "26-27",
+        chapter: "27차시",
+        topic: "6월 민주항쟁의 결과",
+        title: "6·29 선언 (노태우 대표 특별 선언)",
+        year: "1987. 6. 29.",
+        sourceOrigin: "노태우, 「노태우 대표 특별 선언」 (1987. 6. 29.)",
+        text: "첫째, 여야 합의하에 조속히 대통령 직선제 개헌을 하고 새 헌법에 의한 대통령 선거를 통해서 88년 2월 평화적인 정부 이양을 실행하도록 해야겠습니다.\n둘째, 직선제 개헌이라는 제도의 변경뿐만 아니라 이의 민주적 실천을 위하여는 자유로운 출마와 공정한 경쟁이 보장되어 국민의 올바른 심판을 받을 수 있는 내용으로 대통령 선거법을 개정하여야 한다고 봅니다.",
+        keywords: ["조속히 대통령 직선제 개헌", "88년 2월 평화적인 정부 이양"],
+        explanation: "6월 민주항쟁의 거센 국민적 요구에 굴복한 전두환 정부와 여당(민주정의당) 대통령 후보 노태우가 대통령 직선제 개헌 수용을 발표한 선언입니다."
+      }
+    ];
+
+    // 차시 그룹 메타데이터
+    const CHAPTER_GROUPS = [
+      { id: "all", label: "전체 범위 (17~27차시)", desc: "시험 범위 전체 사료 통합 훈련" },
+      { id: "17-19", label: "17~19차시 · 광복과 냉전", desc: "전후 회담, 38도선, 모스크바 3국 외상 회의" },
+      { id: "20-21", label: "20~21차시 · 정부 수립과 개혁", desc: "좌우합작, 남북협상, 제헌헌법, 반민특위, 농지개혁" },
+      { id: "22-23", label: "22~23차시 · 6·25 전쟁과 독재", desc: "정전협정, 한미방위조약, 발췌·사사오입 개헌" },
+      { id: "24-25", label: "24~25차시 · 4·19와 유신 체제", desc: "3·15 부정선거, 5·16, 한일협정, 유신헌법, 부마항쟁" },
+      { id: "26-27", label: "26~27차시 · 5·18과 6월 항쟁", desc: "서울의 봄, 5·18 민주화 운동, 4·13 호헌, 6·29 선언" }
+    ];
+
+    // 앱 상태 관리
+    let state = {
+      selectedGroup: "all",
+      mode: "multiple", // 'multiple' | 'flashcard'
+      questionLimit: 0, // 0 = 전체
+      questions: [],
+      currentIndex: 0,
+      correctCount: 0,
+      wrongCount: 0,
+      sessionLogs: [], // { source, isCorrect, userAnswer }
+      highlightKeywords: false,
+      answeredCurrent: false,
+      wrongIds: JSON.parse(localStorage.getItem("unjeong_hist_wrong_ids") || "[]")
+    };
+
+    // 초기화
+    function init() {
+      document.getElementById("totalSourceCountText").textContent = `${SOURCES_DATA.length}개`;
+      updateWrongBadge();
+      renderChapterFilters();
+      updateSelectedRangeCount();
+    }
+
+    function saveWrongIds() {
+      localStorage.setItem("unjeong_hist_wrong_ids", JSON.stringify(state.wrongIds));
+      updateWrongBadge();
+    }
+
+    function updateWrongBadge() {
+      const badge = document.getElementById("wrongCountBadge");
+      badge.textContent = state.wrongIds.length;
+    }
+
+    // 차시 필터 버튼 렌더링
+    function renderChapterFilters() {
+      const container = document.getElementById("chapterFilters");
+      container.innerHTML = CHAPTER_GROUPS.map(g => {
+        const count = g.id === "all"
+          ? SOURCES_DATA.length
+          : SOURCES_DATA.filter(s => s.group === g.id).length;
+        const active = state.selectedGroup === g.id;
+        return `
+          <button type="button" onclick="selectGroup('${g.id}')"
+            class="text-left p-3.5 rounded-xl border-2 transition flex flex-col justify-between ${
+              active
+                ? "border-indigo-600 bg-indigo-50/70 shadow-xs"
+                : "border-slate-200 bg-white hover:border-slate-300"
+            }">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="font-extrabold text-xs sm:text-sm ${active ? "text-indigo-900" : "text-slate-800"}">${g.label}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${active ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600"}">${count}개</span>
+            </div>
+            <p class="text-[11px] text-slate-500 line-clamp-1">${g.desc}</p>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectGroup(groupId) {
+      state.selectedGroup = groupId;
+      renderChapterFilters();
+      updateSelectedRangeCount();
+    }
+
+    function updateSelectedRangeCount() {
+      const pool = getFilteredPool();
+      document.getElementById("selectedRangeCount").textContent = `선택 범위 ${pool.length}문항`;
+    }
+
+    function getFilteredPool() {
+      if (state.selectedGroup === "all") return [...SOURCES_DATA];
+      return SOURCES_DATA.filter(s => s.group === state.selectedGroup);
+    }
+
+    function selectMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll(".mode-card").forEach(btn => {
+        btn.classList.remove("border-indigo-600", "bg-indigo-50/60");
+        btn.classList.add("border-slate-200", "bg-white");
+      });
+      const selected = document.getElementById(`modeBtn-${mode}`);
+      selected.classList.remove("border-slate-200", "bg-white");
+      selected.classList.add("border-indigo-600", "bg-indigo-50/60");
+    }
+
+    function setQuestionLimit(limit) {
+      state.questionLimit = limit;
+      document.querySelectorAll(".limit-btn").forEach(btn => {
+        const btnLimit = Number(btn.dataset.limit);
+        if (btnLimit === limit) {
+          btn.className = "limit-btn px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-indigo-600 bg-indigo-50 text-indigo-700";
+        } else {
+          btn.className = "limit-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50";
+        }
+      });
+    }
+
+    // 배열 셔플
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 퀴즈 시작
+    function startQuiz(customPool = null) {
+      let pool = customPool ? [...customPool] : getFilteredPool();
+      if (pool.length === 0) {
+        showToast("알림", "선택된 범위에 출제할 사료가 없습니다.");
+        return;
+      }
+
+      const shouldShuffle = document.getElementById("shuffleToggle").checked;
+      if (shouldShuffle || customPool) {
+        pool = shuffleArray(pool);
+      }
+
+      if (!customPool && state.questionLimit > 0 && pool.length > state.questionLimit) {
+        pool = pool.slice(0, state.questionLimit);
+      }
+
+      state.questions = pool;
+      state.currentIndex = 0;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.sessionLogs = [];
+      state.answeredCurrent = false;
+
+      document.getElementById("setupView").classList.add("hidden");
+      document.getElementById("resultView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 오답노트 퀴즈 시작
+    function startWrongNoteQuiz() {
+      if (state.wrongIds.length === 0) {
+        showToast("오답노트 비어있음", "현재 오답노트에 저장된 사료가 없습니다. 퀴즈를 풀면서 헷갈리거나 틀린 사료를 모아보세요!");
+        return;
+      }
+      const wrongPool = SOURCES_DATA.filter(s => state.wrongIds.includes(s.id));
+      startQuiz(wrongPool);
+    }
+
+    // 현재 문제 렌더링
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      state.answeredCurrent = false;
+
+      // 상단 상태 업데이트
+      const total = state.questions.length;
+      const curr = state.currentIndex + 1;
+      document.getElementById("quizChapterTag").textContent = `${q.chapter} · ${q.topic}`;
+      document.getElementById("currentQNum").textContent = curr;
+      document.getElementById("totalQNum").textContent = total;
+      document.getElementById("scoreCorrect").textContent = state.correctCount;
+      document.getElementById("scoreWrong").textContent = state.wrongCount;
+      document.getElementById("progressBar").style.width = `${(curr / total) * 100}%`;
+
+      // 사료 본문 렌더링
+      renderSourceText(q);
+      document.getElementById("sourceHintYear").classList.add("hidden");
+      document.getElementById("sourceHintYear").textContent = "";
+
+      // 해설 영역 숨김
+      document.getElementById("explanationCard").classList.add("hidden");
+
+      // 모드 분기
+      if (state.mode === "multiple") {
+        document.getElementById("multipleChoiceArea").classList.remove("hidden");
+        document.getElementById("flashcardArea").classList.add("hidden");
+        renderMultipleChoices(q);
+      } else {
+        document.getElementById("multipleChoiceArea").classList.add("hidden");
+        document.getElementById("flashcardArea").classList.remove("hidden");
+        document.getElementById("flashcardPromptBox").classList.remove("hidden");
+        document.getElementById("selfCheckInput").value = "";
+      }
+    }
+
+    // 사료 텍스트 및 키워드 하이라이트 처리
+    function renderSourceText(q) {
+      const container = document.getElementById("sourceTextContainer");
+      let html = escapeHtml(q.text);
+
+      if (state.highlightKeywords && q.keywords && q.keywords.length > 0) {
+        // 긴 키워드부터 치환하여 중첩 오류 방지
+        const sortedKw = [...q.keywords].sort((a, b) => b.length - a.length);
+        sortedKw.forEach(kw => {
+          const escapedKw = escapeRegExp(escapeHtml(kw));
+          const regex = new RegExp(`(${escapedKw})`, "g");
+          html = html.replace(regex, `<span class="keyword-highlight">$1</span>`);
+        });
+      }
+      container.innerHTML = html;
+    }
+
+    function toggleKeywordHighlight() {
+      state.highlightKeywords = !state.highlightKeywords;
+      const dot = document.getElementById("highlightDot");
+      const text = document.getElementById("highlightBtnText");
+      if (state.highlightKeywords) {
+        dot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse";
+        text.textContent = "핵심 키워드 힌트 ON";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-slate-400";
+        text.textContent = "핵심 키워드 힌트 OFF";
+      }
+      if (state.questions[state.currentIndex]) {
+        renderSourceText(state.questions[state.currentIndex]);
+      }
+    }
+
+    // 4지선다 보기 생성 (같은 시대/인접 단원 오답 매력도 우선 배치)
+    function renderMultipleChoices(correctSource) {
+      const sameGroupOthers = SOURCES_DATA.filter(s => s.id !== correctSource.id && s.group === correctSource.group);
+      const otherGroupPool = SOURCES_DATA.filter(s => s.id !== correctSource.id && s.group !== correctSource.group);
+
+      let distractors = shuffleArray(sameGroupOthers).slice(0, 2);
+      if (distractors.length < 3) {
+        const needed = 3 - distractors.length;
+        distractors = distractors.concat(shuffleArray(otherGroupPool).slice(0, needed));
+      }
+
+      const options = shuffleArray([correctSource, ...distractors]);
+      const labels = ["①", "②", "③", "④"];
+      const container = document.getElementById("multipleChoiceArea");
+
+      container.innerHTML = options.map((opt, idx) => `
+        <button type="button" onclick="handleSelectOption('${opt.id}')" data-opt-id="${opt.id}"
+          class="option-btn w-full text-left p-4 sm:p-4.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/30 transition flex items-center gap-3.5 group">
+          <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-700 font-extrabold text-sm flex items-center justify-center shrink-0 transition">
+            ${labels[idx]}
+          </span>
+          <span class="font-bold text-sm sm:text-base text-slate-900 leading-snug">${opt.title}</span>
+        </button>
+      `).join("");
+    }
+
+    // 객관식 선택 처리
+    function handleSelectOption(selectedId) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const q = state.questions[state.currentIndex];
+      const isCorrect = selectedId === q.id;
+
+      // 버튼 스타일 업데이트
+      document.querySelectorAll(".option-btn").forEach(btn => {
+        const optId = btn.dataset.optId;
+        btn.disabled = true;
+        btn.classList.remove("hover:border-indigo-400", "hover:bg-indigo-50/30");
+
+        if (optId === q.id) {
+          btn.className = "option-btn w-full text-left p-4 sm:p-4.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 flex items-center justify-between gap-3";
+          btn.innerHTML += `<span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-600 text-white shrink-0">정답</span>`;
+        } else if (optId === selectedId && !isCorrect) {
+          btn.className = "option-btn w-full text-left p-4 sm:p-4.5 rounded-xl border-2 border-rose-500 bg-rose-50 flex items-center justify-between gap-3";
+          btn.innerHTML += `<span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-rose-600 text-white shrink-0">내 선택</span>`;
+        } else {
+          btn.classList.add("opacity-55");
+        }
+      });
+
+      recordAnswer(q, isCorrect);
+      showExplanation(q, isCorrect, false);
+    }
+
+    // 플래시카드 정답 공개
+    function revealFlashcard() {
+      if (state.answeredCurrent) return;
+      const q = state.questions[state.currentIndex];
+      document.getElementById("flashcardPromptBox").classList.add("hidden");
+      showExplanation(q, null, true);
+    }
+
+    // 플래시카드 자가 채점
+    function gradeFlashcard(isCorrect) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+      const q = state.questions[state.currentIndex];
+      recordAnswer(q, isCorrect);
+      nextQuestion();
+    }
+
+    // 점수 및 오답노트 기록
+    function recordAnswer(q, isCorrect) {
+      if (isCorrect) {
+        state.correctCount++;
+      } else {
+        state.wrongCount++;
+        if (!state.wrongIds.includes(q.id)) {
+          state.wrongIds.push(q.id);
+          saveWrongIds();
+        }
+      }
+      state.sessionLogs.push({ source: q, isCorrect });
+      document.getElementById("scoreCorrect").textContent = state.correctCount;
+      document.getElementById("scoreWrong").textContent = state.wrongCount;
+    }
+
+    // 해설 카드 표시
+    function showExplanation(q, isCorrect, isFlashcard) {
+      const card = document.getElementById("explanationCard");
+      const badge = document.getElementById("resultStatusBadge");
+      const yearHint = document.getElementById("sourceHintYear");
+
+      yearHint.textContent = `시기: ${q.year} · 출처: ${q.sourceOrigin}`;
+      yearHint.classList.remove("hidden");
+
+      if (isFlashcard) {
+        card.className = "rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 p-5 sm:p-6 space-y-4 animate-fade-in";
+        badge.className = "inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold mb-1.5 bg-indigo-600 text-white";
+        const typed = document.getElementById("selfCheckInput").value.trim();
+        badge.textContent = typed ? `내가 쓴 답: "${typed}"` : "정답 확인";
+        document.getElementById("flashcardSelfGradeBtns").classList.remove("hidden");
+        document.getElementById("nextQuestionBtnWrap").classList.add("hidden");
+      } else {
+        document.getElementById("flashcardSelfGradeBtns").classList.add("hidden");
+        document.getElementById("nextQuestionBtnWrap").classList.remove("hidden");
+
+        if (isCorrect) {
+          card.className = "rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-5 sm:p-6 space-y-4 animate-fade-in";
+          badge.className = "inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold mb-1.5 bg-emerald-600 text-white";
+          badge.textContent = "정답입니다!";
+        } else {
+          card.className = "rounded-2xl border-2 border-rose-200 bg-rose-50/50 p-5 sm:p-6 space-y-4 animate-fade-in";
+          badge.className = "inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold mb-1.5 bg-rose-600 text-white";
+          badge.textContent = "오답입니다 (오답노트에 자동 추가됨)";
+        }
+      }
+
+      document.getElementById("answerTitleText").textContent = q.title;
+      document.getElementById("answerMetaText").textContent = `${q.year} | ${q.sourceOrigin} (${q.chapter})`;
+      document.getElementById("answerExplanationText").textContent = q.explanation;
+
+      document.getElementById("answerKeywordsList").innerHTML = q.keywords
+        .map(k => `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900"># ${k}</span>`)
+        .join("");
+
+      updateBookmarkButton(q.id);
+
+      const isLast = state.currentIndex === state.questions.length - 1;
+      document.getElementById("nextBtnLabel").textContent = isLast ? "최종 결과 확인하기" : "다음 사료 문제";
+
+      card.classList.remove("hidden");
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function updateBookmarkButton(sourceId) {
+      const btn = document.getElementById("bookmarkWrongBtn");
+      const inWrong = state.wrongIds.includes(sourceId);
+      if (inWrong) {
+        btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold border border-rose-300 bg-rose-100 text-rose-800 transition";
+        btn.textContent = "오답노트에서 빼기 ✓";
+      } else {
+        btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition";
+        btn.textContent = "+ 오답노트 담기";
+      }
+    }
+
+    function toggleCurrentWrongNote() {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      if (state.wrongIds.includes(q.id)) {
+        state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+      } else {
+        state.wrongIds.push(q.id);
+      }
+      saveWrongIds();
+      updateBookmarkButton(q.id);
+    }
+
+    // 다음 문제 이동
+    function nextQuestion() {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showResults();
+      }
+    }
+
+    // 최종 결과 화면
+    function showResults() {
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("resultView").classList.remove("hidden");
+
+      const total = state.questions.length;
+      document.getElementById("resTotal").textContent = `${total}문항`;
+      document.getElementById("resCorrect").textContent = `${state.correctCount}개`;
+      document.getElementById("resWrong").textContent = `${state.wrongCount}개`;
+
+      const retryBtn = document.getElementById("retrySessionWrongBtn");
+      if (state.wrongCount === 0) {
+        retryBtn.classList.add("hidden");
+      } else {
+        retryBtn.classList.remove("hidden");
+      }
+
+      const reviewList = document.getElementById("sessionReviewList");
+      reviewList.innerHTML = state.sessionLogs.map((log, i) => `
+        <div class="py-3.5 flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded ${log.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+                ${log.isCorrect ? "O 정답" : "X 오답"}
+              </span>
+              <span class="text-xs font-semibold text-slate-400">${log.source.chapter} · ${log.source.year}</span>
+            </div>
+            <div class="font-extrabold text-sm sm:text-base text-slate-900">${i + 1}. ${log.source.title}</div>
+            <p class="text-xs text-slate-600 line-clamp-2">${log.source.text}</p>
+          </div>
+        </div>
+      `).join("");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function retrySessionWrong() {
+      const wrongSources = state.sessionLogs.filter(l => !l.isCorrect).map(l => l.source);
+      if (wrongSources.length > 0) {
+        startQuiz(wrongSources);
+      }
+    }
+
+    function confirmExitQuiz() {
+      showConfirm("퀴즈 종료", "진행 중인 퀴즈를 종료하고 첫 화면으로 돌아갈까요?", () => {
+        goHome();
+      });
+    }
+
+    function goHome() {
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("resultView").classList.add("hidden");
+      document.getElementById("setupView").classList.remove("hidden");
+      updateSelectedRangeCount();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 전체 사료집 모달
+    function openAllSourcesModal() {
+      document.getElementById("allSourcesModal").classList.remove("hidden");
+      renderAllSourcesList();
+    }
+
+    function closeAllSourcesModal() {
+      document.getElementById("allSourcesModal").classList.add("hidden");
+    }
+
+    function renderAllSourcesList() {
+      const query = document.getElementById("modalSearchInput").value.trim().toLowerCase();
+      const group = document.getElementById("modalChapterSelect").value;
+
+      const filtered = SOURCES_DATA.filter(s => {
+        const matchGroup = group === "all" || s.group === group;
+        const matchQuery = !query ||
+          s.title.toLowerCase().includes(query) ||
+          s.text.toLowerCase().includes(query) ||
+          s.explanation.toLowerCase().includes(query) ||
+          s.keywords.some(k => k.toLowerCase().includes(query));
+        return matchGroup && matchQuery;
+      });
+
+      const container = document.getElementById("allSourcesListContainer");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">검색 조건에 일치하는 사료가 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">${s.chapter} · ${s.year}</span>
+            <span class="text-xs text-slate-500">${s.sourceOrigin}</span>
+          </div>
+          <h4 class="font-extrabold text-base text-slate-900">${s.title}</h4>
+          <blockquote class="source-serif text-sm bg-white p-3.5 rounded-lg border border-slate-200 text-slate-800 whitespace-pre-line leading-relaxed">
+            ${escapeHtml(s.text)}
+          </blockquote>
+          <p class="text-xs text-slate-700 leading-relaxed">${s.explanation}</p>
+        </div>
+      `).join("");
+    }
+
+    // 커스텀 알림/확인 모달 유틸
+    function showToast(title, message) {
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastMessage").textContent = message;
+      document.getElementById("toastCancelBtn").classList.add("hidden");
+      const confirmBtn = document.getElementById("toastConfirmBtn");
+      confirmBtn.onclick = () => document.getElementById("toastModal").classList.add("hidden");
+      document.getElementById("toastModal").classList.remove("hidden");
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastMessage").textContent = message;
+      const cancelBtn = document.getElementById("toastCancelBtn");
+      const confirmBtn = document.getElementById("toastConfirmBtn");
+      cancelBtn.classList.remove("hidden");
+      cancelBtn.onclick = () => document.getElementById("toastModal").classList.add("hidden");
+      confirmBtn.onclick = () => {
+        document.getElementById("toastModal").classList.add("hidden");
+        onConfirm();
+      };
+      document.getElementById("toastModal").classList.remove("hidden");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
+```
